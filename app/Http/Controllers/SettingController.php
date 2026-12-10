@@ -6,8 +6,11 @@ use App\Declaration;
 use App\DeclarationField;
 use App\Http\Requests\AjaxRequest;
 use App\SidePage;
+use App\SiteSetting;
 use App\User;
 use Auth;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Response;
 
 class SettingController extends Controller
@@ -126,5 +129,65 @@ class SettingController extends Controller
         $sidePage = SidePage::find($sidePage->id);
 
         return Response::json(['result' => $sidePage], 200); // Status code here
+    }
+
+    public function fetchDashboardSiteSettings(Request $request)
+    {
+        return Response::json(['settings' => SiteSetting::allMap()], 200);
+    }
+
+    public function fetchAdminSiteSettings(AjaxRequest $request)
+    {
+        try {
+            foreach (SiteSetting::DEFAULTS as $key => $defaultValue) {
+                SiteSetting::firstOrCreate(
+                    ['key' => $key],
+                    [
+                        'value' => $defaultValue,
+                        'uid' => 0,
+                        'modified_by' => 'default',
+                    ]
+                );
+            }
+
+            $settings = SiteSetting::whereIn('key', array_keys(SiteSetting::DEFAULTS))
+                ->orderBy('id', 'asc')
+                ->get();
+
+            return Response::json(['settings' => $settings], 200);
+        } catch (\Throwable $e) {
+            return Response::json([
+                'settings' => [],
+                'message' => 'Could not load site settings. Please run php artisan migrate.',
+            ], 500);
+        }
+    }
+
+    public function saveAdminSiteSettings(AjaxRequest $request)
+    {
+        $request->validate([
+            'key' => ['required', 'string', Rule::in(array_keys(SiteSetting::DEFAULTS))],
+            'value' => 'required|string',
+        ]);
+
+        $user = Auth::user();
+
+        $setting = SiteSetting::updateOrCreate(
+            ['key' => $request->input('key')],
+            [
+                'value' => $request->input('value'),
+                'uid' => ($user && $user->uid !== null) ? $user->uid : 0,
+                'modified_by' => $user ? $user->name : null,
+            ]
+        );
+
+        $settings = SiteSetting::whereIn('key', array_keys(SiteSetting::DEFAULTS))
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return Response::json([
+            'setting' => $setting,
+            'settings' => $settings,
+        ], 200);
     }
 }
