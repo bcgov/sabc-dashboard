@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Application;
 use App\Declaration;
 use App\DeclarationField;
+use App\SiteSetting;
 use App\User;
 use Auth;
 use Illuminate\Http\Request;
@@ -493,8 +494,8 @@ class DeclarationController extends Aeit
                     }
                     $html .= '<p class="font11"><strong>Canada Revenue Agency Consent Form</strong></p>';
                     $html .= '<p class="font10">';
-                    $html .= 'For the purpose of verifying the data provided in this application for student assistance, I hereby consent to the release, by the Canada Revenue Agency, to the Ministry of Post-Secondary ';
-                    $html .= 'Education and Future Skills (or a person delegated by the Ministry), of taxpayer information from any portion of my income tax records that pertains to information given by me on any StudentAid BC ';
+                    $ministryName = e(SiteSetting::getValue('ministry_name'));
+                    $html .= 'For the purpose of verifying the data provided in this application for student assistance, I hereby consent to the release, by the Canada Revenue Agency, to the '.$ministryName.' (or a person delegated by the Ministry), of taxpayer information from any portion of my income tax records that pertains to information given by me on any StudentAid BC ';
                     $html .= 'application. The information will be used solely for the purpose of verifying information on my StudentAid BC application forms and for the general administration and enforcement of';
                     $html .= 'StudentAid BC and the Canada Student Financial Assistance Act. This authorization is valid for the two taxation years prior to the year of signature of this consent, the year of signature of ';
                     $html .= 'this consent and for any other subsequent consecutive taxation year for which assistance is requested.';
