@@ -70,7 +70,7 @@
 
 </div>
 <script src="/dashboard/js/es6-promise.auto.min.js"></script>
-<script src="/dashboard/js/app.js?v=1.8"></script>
+<script src="/dashboard/js/app.js?v=1.9"></script>
 <script src="/dashboard/js/formatter.min.js?v=1.0"></script>
 
 
