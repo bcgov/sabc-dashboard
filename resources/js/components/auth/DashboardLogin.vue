@@ -185,7 +185,7 @@
                         c. 165. Upon pressing the “Submit” button you are confirming that you have reviewed this
                         statement. The information you provide will be used in confirming your identity. If you have any
                         questions about the collection and use of this information, contact the Executive Director,
-                        StudentAid BC, Ministry of Post-Secondary Education and Future Skills, PO Box 9173, Stn Prov
+                        StudentAid BC, {{ siteSettings.ministry_name }}, PO Box 9173, Stn Prov
                         Govt, Victoria BC, V8W 9H7, telephone 1-800-561-1818 (toll-free in Canada/U.S.) or
                         +1-778-309-4621 from outside North America.</small>
                 </div>
@@ -203,7 +203,7 @@ span.form-required {
 }
 </style>
 <script>
-//import axios from 'axios
+import { DEFAULT_SITE_SETTINGS, fetchSiteSettings } from '../../site-settings';
 
 export default {
     props: ['errors', 'userid', 'env', 'passwordreset'],
@@ -211,6 +211,7 @@ export default {
         validationErrors: '',
         csrf: document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
         maintenanceMode: false,
+        siteSettings: Object.assign({}, DEFAULT_SITE_SETTINGS),
     }),
     methods: {
         toggleCollapse: function (id) {
@@ -257,6 +258,9 @@ export default {
     mounted: function () {
         document.title = "StudentAidBC - Dashboard Login";
         let vm = this;
+        fetchSiteSettings().then(function (settings) {
+            vm.siteSettings = settings;
+        });
         setTimeout(function () {
             if (vm.errors != "") {
                 vm.toggleCollapse();
