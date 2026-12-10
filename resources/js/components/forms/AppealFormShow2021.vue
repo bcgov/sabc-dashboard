@@ -369,7 +369,7 @@
                         <div class="col-12 mb-3">
                             <p>DECLARATION AGREED TO AND SUBMITTED</p>
 
-                            <small><strong>Collection and use of information:</strong> The information included in this form and authorized above is collected under Sections 26(c) and 26(e) of the Freedom of Information and Protection of Privacy Act, and under the authority of the Canada Student Financial Assistance Act, R.S.C. 1994, Chapter C-28 and StudentAid BC. The information provided will be used to determine eligibility for a benefit through StudentAid BC and for statistical and evaluation purposes. If you have any questions about the collection and use of this information, contact the Director, StudentAid BC, Ministry of Post-Secondary Education and Future Skills, PO Box 9173, Stn Prov Govt, Victoria B.C., V8W 9H7, telephone 1-800-561-1818 (toll-free in Canada/U.S.) or (250)-387-6100 from outside North America.</small>
+                            <small><strong>Collection and use of information:</strong> The information included in this form and authorized above is collected under Sections 26(c) and 26(e) of the Freedom of Information and Protection of Privacy Act, and under the authority of the Canada Student Financial Assistance Act, R.S.C. 1994, Chapter C-28 and StudentAid BC. The information provided will be used to determine eligibility for a benefit through StudentAid BC and for statistical and evaluation purposes. If you have any questions about the collection and use of this information, contact the Director, StudentAid BC, {{ siteSettings.ministry_name }}, PO Box 9173, Stn Prov Govt, Victoria B.C., V8W 9H7, telephone 1-800-561-1818 (toll-free in Canada/U.S.) or (250)-387-6100 from outside North America.</small>
 
                         </div><!-- /.col-md-4 -->
                     </div><!-- /.form-row -->
@@ -418,11 +418,13 @@
 </style>
 <script>
     import axios from 'axios';
+    import { DEFAULT_SITE_SETTINGS, fetchSiteSettings } from '../../site-settings';
 
     export default {
         props: ['appeal', 'errors'],
         data: () => ({
-            parsedAppeal: ''
+            parsedAppeal: '',
+            siteSettings: Object.assign({}, DEFAULT_SITE_SETTINGS),
         }),
         methods: {
 
@@ -438,6 +440,10 @@
 
         },
         mounted: function () {
+            let vm = this;
+            fetchSiteSettings().then(function (settings) {
+                vm.siteSettings = settings;
+            });
             if(this.appeal != "")
                 this.parsedAppeal = JSON.parse(this.appeal);
 
