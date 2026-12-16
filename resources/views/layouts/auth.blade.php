@@ -72,7 +72,7 @@
 
 </div>
 <script src="/dashboard/js/es6-promise.auto.min.js"></script>
-<script src="/dashboard/js/app.js?v=1.8"></script>
+<script src="/dashboard/js/app.js?v=1.9"></script>
 
 
 {{--<script src="//code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>--}}

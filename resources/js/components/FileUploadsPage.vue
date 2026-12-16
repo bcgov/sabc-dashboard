@@ -137,7 +137,7 @@
                 <div class="row">
                     <div class="col-12 text-muted"><br><br><small><i><p><strong>Collection Notice</strong></p>
                         <p><strong>Collection, use and disclosure of information.</strong> Any information you submit is collected under Section 26(c) &amp; (e) of the Freedom of Information and Protection of Privacy Act. The information provided will be collected, used and disclosed for the purposes for which it is provided. If it is submitted to assist in confirming your identification for student financial assistance, that is why it will be collected, used and disclosed. If it is submitted to support a student financial assistance application, that is why it will be collected, used and disclosed, and the submitted information will become part of that application and subject to the terms and conditions found in your signed StudentAid BC Declaration.
-                            If you have any questions about the collection, use and disclosure of this information, contact Director, StudentAid BC, Ministry of Post-Secondary Education and Future Skills, PO Box 9173, Stn Prov Govt, Victoria BC, V8W 9H7, telephone 1-800-561-1818 (toll-free in Canada/U.S.) or +1-778-309-4621 from outside North America.
+                            If you have any questions about the collection, use and disclosure of this information, contact Director, StudentAid BC, {{ siteSettings.ministry_name }}, PO Box 9173, Stn Prov Govt, Victoria BC, V8W 9H7, telephone 1-800-561-1818 (toll-free in Canada/U.S.) or +1-778-309-4621 from outside North America.
                         </p></i></small>
                     </div>
 
@@ -162,6 +162,7 @@
 </style>
 <script>
     import axios from 'axios';
+    import { DEFAULT_SITE_SETTINGS, fetchSiteSettings } from '../site-settings';
     //import ProfileChallengeQuestions from "./ProfileChallengeQuestions";
 
     export default {
@@ -171,6 +172,7 @@
             loadingError: false,
             files: '',
             maintenanceMode: false,
+            siteSettings: Object.assign({}, DEFAULT_SITE_SETTINGS),
 
             cmntLimit: 1500,
             cmntRemain: 1500,
@@ -242,6 +244,10 @@
 
         },
         mounted: function () {
+            let vm = this;
+            fetchSiteSettings().then(function (settings) {
+                vm.siteSettings = settings;
+            });
             this.fetchData();
             document.title = "StudentAidBC - File Manager";
 

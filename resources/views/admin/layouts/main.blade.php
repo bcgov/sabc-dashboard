@@ -52,7 +52,7 @@
         </div>
 
 
-        <script src="/dashboard/js/admin/admin-app.js?v=2.2"></script>
+        <script src="/dashboard/js/admin/admin-app.js?v=2.3"></script>
     <script>
 
         (function ($) {

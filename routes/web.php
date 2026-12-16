@@ -72,6 +72,7 @@ Route::post('/login', 'UserController@sabcLogin')->name('sabc-login-post');
 Route::post('/admin/login', 'UserController@sabcAdminLogin')->name('sabc-admin-login-post');
 Route::get('/fetch-alerts', 'AlertController@fetchDashboardAlerts')->name('dashboard-alerts');
 Route::get('/fetch-side-pages', 'SidePageController@fetchDashboardSides')->name('fetch-dashboard-side-pages');
+Route::get('/fetch-site-settings', 'SettingController@fetchDashboardSiteSettings')->name('fetch-site-settings');
 
 Route::get('/appendix/confirm/{program_year}/{appendix_type}/{access_code}', 'UserController@appendixClaimViaUrl')->name('appendix-claim-via-url');
 //NO-SIN appendix claim url
@@ -242,6 +243,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/admin/categories/fetch', 'CategoryController@fetchCategories')->name('admin-categories-fetch');
         Route::get('/admin/categories/edit-weight/{category}/{weight}', 'CategoryController@adminEditWeight')->name('admin-categories-edit-weight');
         Route::get('/admin/settings', 'SettingController@index')->name('admin-settings');
+        Route::get('/admin/fetch-site-settings', 'SettingController@fetchAdminSiteSettings')->name('admin-fetch-site-settings');
+        Route::post('/admin/settings-site-save', 'SettingController@saveAdminSiteSettings')->name('admin-settings-site-save');
         Route::post('/admin/settings-fetch/{type}', 'SettingController@fetch')->name('admin-settings-fetch');
         Route::post('/admin/settings-dec-update/{declarationField}', 'SettingController@decUpdate')->name('admin-settings-dec-update');
         Route::post('/admin/settings-side-page-update/{sidePage}', 'SettingController@sidePageUpdate')->name('admin-settings-side-page-update');
