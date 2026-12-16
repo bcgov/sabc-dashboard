@@ -1,6 +1,19 @@
 <template>
     <div class="container-fluid">
         <div class="card mt-3 mb-3">
+            <div class="card-header">Update Ministry Name</div>
+            <div class="card-body">
+                <div v-for="(item, index) in siteSettings" :key="item.key" class="row" :class="{ 'mt-2': index > 0 }">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" :placeholder="settingLabels[item.key] || item.key" :aria-label="settingLabels[item.key] || item.key" v-model="item.value">
+                    </div>
+                    <div class="col">
+                        <button @click="saveSiteSetting(item)" type="button" class="btn btn-primary site-setting-btn">Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3">
             <div class="card-header">Update text in Declarations</div>
             <div class="card-body">
                 <form id="settings-update-declarations">
@@ -139,10 +152,68 @@
             decYear: '',
             sidePageOldText: '',
             sidePageNewText: '',
+            siteSettings: [],
+            settingLabels: {
+                ministry_name: 'Ministry Name',
+            },
 
         }),
         props: ['counter'],
         methods: {
+            showToast: function (success, msg) {
+                let vm = this;
+                vm.submitSuccess = success;
+                vm.submitMsg = msg;
+                setTimeout(function () {
+                    vm.submitSuccess = null;
+                }, 3000);
+            },
+            fetchSiteSettingsList: function () {
+                let vm = this;
+                axios({
+                    url: '/dashboard/admin/fetch-site-settings',
+                    method: 'get',
+                    headers: {'Accept': 'application/json'}
+                })
+                    .then(function (response) {
+                        vm.siteSettings = response.data.settings || [];
+                    })
+                    .catch(function (error) {
+                        if (error.response !== undefined && error.response.data.message != null) {
+                            vm.showToast(false, error.response.data.message);
+                        } else {
+                            console.log(error);
+                        }
+                    });
+            },
+            saveSiteSetting: function (item) {
+                $(".site-setting-btn").prop("disabled", true);
+                let vm = this;
+                let formData = new FormData();
+                formData.append('_token', this.csrf);
+                formData.append('key', item.key);
+                formData.append('value', item.value);
+
+                axios({
+                    url: '/dashboard/admin/settings-site-save',
+                    data: formData,
+                    method: 'post',
+                    headers: {'Accept': 'application/json', 'Content-Type': 'multipart/form-data'}
+                })
+                    .then(function (response) {
+                        $(".site-setting-btn").prop("disabled", false);
+                        vm.siteSettings = response.data.settings || vm.siteSettings;
+                        vm.showToast(true, 'Setting "' + item.key + '" saved successfully.');
+                    })
+                    .catch(function (error) {
+                        $(".site-setting-btn").prop("disabled", false);
+                        if (error.response !== undefined && error.response.data.message != null) {
+                            vm.showToast(false, error.response.data.message);
+                        } else {
+                            console.log(error);
+                        }
+                    });
+            },
             resetDec: function (){
                 this.findsDeclaration = [];
             },
@@ -275,6 +346,7 @@
 
         mounted: function () {
             document.title = "StudentAidBC - Admin Settings";
+            this.fetchSiteSettingsList();
         },
 
     }
